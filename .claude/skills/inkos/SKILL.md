@@ -37,3 +37,45 @@ Force a Skill when needed:
 ```text
 @inkos-story-review review chapter 8 against the current reader promise
 @inkos-imitation-writing keep the reference cadence but create a new story
+```
+
+Inspect available Skills and Works through the agent tools rather than guessing storage paths.
+
+## Explicit CLI actions
+
+```bash
+inkos studio
+inkos tui
+inkos book create --title "My Story" --genre other --lang en
+inkos write next <book-id> --count 3
+inkos revise <book-id> <chapter> --mode rewrite
+inkos review <book-id>
+inkos short run --title "A Short Story"
+inkos fanfic init --title "Derived Story" --from source.txt --mode canon
+inkos export <book-id> --format epub
+```
+
+Internal planning, semantic context selection, writing, state projection, and review are one Harness trajectory. `review` displays persisted qualitative observations.
+
+## Revision modes
+
+- `spot-fix`: exact local text patches applied by the host.
+- `polish`: prose-surface changes only.
+- `rewrite`: rewrite the affected passage or chapter while preserving authority.
+- `rework`: restructure scenes when the user explicitly requests structural change.
+- `anti-detect`: explicit prose cleanup using the activated de-slop Skill.
+
+## Context and persistence
+
+- Human-readable story assets remain Markdown.
+- Host-consumed state and action results use typed JSON/tool schemas.
+- Planner, writer, reviewer, reviser, settler, Play, translation, and production-document compilers submit typed results through Pi tools.
+- Conversation compaction and story-context compaction are separate. Both preserve protected current intent and use semantic compilation only after budget overflow.
+- Work manifests, artifact revisions, episode events, and model-call traces provide observable lineage.
+
+## Failure handling
+
+- Model/provider failures remain operational errors; they are never converted into fictional world outcomes or content verdicts.
+- A failed optional asset is reported as an observation without invalidating a successfully persisted manuscript.
+- Interrupted actions preserve the last committed artifact and can be retried from persisted state.
+- Never claim a file was created or changed without an artifact reference from the action result.
